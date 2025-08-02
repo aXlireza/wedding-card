@@ -13,18 +13,19 @@ const invitation = {
   eventDate: new Date("2025-10-05T18:30:00"),
   carouselImages: [
     { src: "/img/ChatGPT Image Jul 29, 2025, 11_29_10 AM.png", alt: "Samira & Amir 1" },
-    { src: "/img/ChatGPT Image Jul 23, 2025, 05_28_08 PM.png", alt: "Samira & Amir 2" },
+    { src: "/img/ChatGPT Image Aug 1, 2025, 01_27_51 AM.webp", alt: "Samira & Amir 2" },
     { src: "/img/project.png", alt: "Samira & Amir 3" },
   ],
   storyEN: "Two hearts become one, and we want you to be a part of this magical moment.",
   storyFA: "پنجم تیر ماه هزار و چهارصد و سه قلب ما دوتا با هم یکی میشه...",
   backgroundSection: {
-    image: "/img/ChatGPT Image Jul 23, 2025, 05_28_08 PM.png",
+    image: "/img/ChatGPT Image Aug 1, 2025, 01_27_51 AM.webp",
     leftText: "05\n04\n03",
     rightText: "Please grace us with your presence..."
   },
   imageSection1: "/img/ChatGPT Image Jul 29, 2025, 11_29_10 AM.png",
-  imageSection2: "/img/ChatGPT Image Jul 23, 2025, 05_28_08 PM.png"
+  attendRequest: "Will you attend?",
+  imageSection2: "/img/ChatGPT Image Aug 1, 2025, 01_27_51 AM.webp"
 };
 
 function useCountdown(target: Date) {
@@ -135,7 +136,7 @@ const RSVP = () => {
 
   return (
     <div className="text-center py-10 space-y-6">
-      <p className="text-xl">Will you attend?</p>
+      <p className="text-xl">{invitation.attendRequest}</p>
       <div className="flex justify-center space-x-4 flex-row">
         <Button className={`cursor-pointer w-1/3 ${answer === true ? 'bg-green-500/50 border-green-500 hover:bg-green-500/60' : ''}`} onClick={() => submit(true)}>Yes</Button>
         <Button className={`cursor-pointer w-1/3 ${answer === false ? 'bg-red-500/50 border-red-500 hover:bg-red-500/60' : ''}`} onClick={() => submit(false)}>No</Button>
@@ -150,7 +151,9 @@ export default function WeddingInvitationPage() {
     <>
       <AnimatePresence>{!opened && <RibbonEnvelope onOpen={() => setOpened(true)} />}</AnimatePresence>
       <main className={`${opened ? '' : 'pointer-events-none h-screen overflow-hidden'}`}>
-        <section className="text-center pt-24"><h1 className="text-5xl font-cursive">{invitation.brideName} & {invitation.groomName}</h1></section>
+        <section className="text-center py-9">
+          <h1 className="text-8xl font-black italic font-cursive">{invitation.brideName} & {invitation.groomName}</h1>
+        </section>
         <ImageTrio images={invitation.carouselImages} />
         <BackgroundSection data={invitation.backgroundSection} />
         <Countdown date={invitation.eventDate} />
